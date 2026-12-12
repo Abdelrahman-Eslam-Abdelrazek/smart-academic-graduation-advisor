@@ -22,6 +22,16 @@ const RegistrationPage = lazy(() => import('@/features/registration/Registration
 const ProfilePage = lazy(() => import('@/features/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
 const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 
+// Design system (style guide + page templates) — for developers, open /design-system.
+const DesignSystemPage = lazy(() => import('@/features/design-system/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })));
+const DS_TEMPLATES: Record<string, ComponentType> = {
+  dashboard: lazy(() => import('@/features/design-system/templates/DashboardTemplate').then((m) => ({ default: m.DashboardTemplate }))),
+  list: lazy(() => import('@/features/design-system/templates/ListTemplate').then((m) => ({ default: m.ListTemplate }))),
+  detail: lazy(() => import('@/features/design-system/templates/DetailTemplate').then((m) => ({ default: m.DetailTemplate }))),
+  review: lazy(() => import('@/features/design-system/templates/ReviewTemplate').then((m) => ({ default: m.ReviewTemplate }))),
+  form: lazy(() => import('@/features/design-system/templates/FormTemplate').then((m) => ({ default: m.FormTemplate }))),
+};
+
 /**
  * Pages that are built, by their code in src/config/pages.ts.
  * Every other page in the registry automatically shows a "Coming soon" placeholder.
@@ -83,6 +93,14 @@ export function AppRoutes() {
             >
               <Route path={p.path} element={render(p.code)} />
             </Route>
+          ))}
+          <Route path="/design-system" element={<Suspense fallback={<PageLoader />}><DesignSystemPage /></Suspense>} />
+          {Object.entries(DS_TEMPLATES).map(([name, Template]) => (
+            <Route
+              key={name}
+              path={`/design-system/templates/${name}`}
+              element={<Suspense fallback={<PageLoader />}><Template /></Suspense>}
+            />
           ))}
         </Route>
       </Route>

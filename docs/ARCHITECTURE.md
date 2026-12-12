@@ -57,6 +57,7 @@ frontend/src/
 │   ├── pages.ts           ★ registry of ALL 59 pages (code, title, path, roles, owner) + sidebar per role
 │   └── env.ts             reads VITE_* variables
 ├── components/            shared UI only (no business logic)
+│   ├── ui/                ★ UI kit: Button, Card, DataTable, StatusBadge, PageHeader, … (see DESIGN_SYSTEM.md)
 │   ├── layout/            AppLayout (sidebar + assistant button), Sidebar
 │   ├── routing/           ProtectedRoute (login + role guard)
 │   └── common/            TextField, ComingSoonPage, …
@@ -79,6 +80,7 @@ frontend/src/
 
 ### How to build a new page
 
+0. Read [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) and copy the matching template from `features/design-system/templates/`.
 1. Find its code in `config/pages.ts` (e.g. `C1 My Team`). The route and sidebar link already exist and show "Coming soon".
 2. Create `features/<area>/<Name>Page.tsx` (+ `.types.ts`, `.mock.ts` if needed). Render **only the page content** —
    the sidebar and the assistant button come from `AppLayout`.

@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { GraduationCap, LogOut, User } from 'lucide-react';
+import { GraduationCap, LogOut, Palette, User } from 'lucide-react';
 import { PAGE_BY_CODE, SIDEBAR_BY_ROLE } from '@/config/pages';
 import { useAuth } from '@/features/auth/useAuth';
 
@@ -43,6 +43,12 @@ export function Sidebar() {
       </div>
 
       <div className="px-2.5 py-2 border-t border-white/15 bg-[#061222] space-y-1 shrink-0">
+        {import.meta.env.DEV && (
+          <NavLink to="/design-system" className={linkClass}>
+            <Palette className="w-4 h-4 text-amber-400/90 shrink-0" />
+            <span>Design System (dev)</span>
+          </NavLink>
+        )}
         <NavLink to="/profile" className={linkClass}>
           <User className="w-4 h-4 text-amber-400/90 shrink-0" />
           <span>My Profile</span>

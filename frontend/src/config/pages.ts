@@ -127,3 +127,18 @@ export const HOME_BY_ROLE: Record<Role, string> = {
   Library: '/library/dashboard',
   Manager: '/manager/dashboard',
 };
+
+/** Which design-system template each not-yet-built page starts from (see /design-system and docs/DESIGN_SYSTEM.md). */
+export type PageTemplate = 'dashboard' | 'list' | 'detail' | 'review' | 'form' | 'custom';
+
+export const TEMPLATE_BY_CODE: Record<string, PageTemplate> = {
+  A3: 'form', A4: 'form', A7: 'custom',
+  C1: 'detail', C2: 'list', C3: 'list', C4: 'custom', C5: 'list', C6: 'form', C7: 'detail', C8: 'form', C9: 'form', C10: 'list',
+  D1: 'dashboard', D2: 'review', D3: 'review', D4: 'review', D5: 'list', D6: 'list', D7: 'list',
+  E1: 'dashboard', E2: 'review', E3: 'review',
+  F1: 'dashboard', F2: 'review', F3: 'list', F4: 'list', F5: 'list', F6: 'list', F7: 'form', F8: 'list', F9: 'form',
+  F10: 'form', F11: 'custom', F12: 'list', F13: 'list', F14: 'custom', F15: 'custom',
+  G1: 'dashboard', G2: 'review', G3: 'list',
+  H1: 'dashboard', H2: 'list', H3: 'list',
+  I1: 'custom',
+};

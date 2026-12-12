@@ -11,6 +11,7 @@ One role-based web platform that combines three subsystems:
 > **New to the team or to Git?** Read these two files first:
 > - 📘 [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) — how we branch, commit, open PRs, merge and pull.
 > - 🏗️ [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the code is organised and how to add a page / endpoint.
+> - 🎨 [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — **frontend:** the look, the UI components and the page template for every page.
 
 ---
 
@@ -76,7 +77,7 @@ Page codes (A1, B3, C6, …) come from `docs/Pages-and-Sections-Guide.docx` and 
 
 | Part | Status |
 |---|---|
-| Frontend | App shell, login/register with validation, role-based routing and sidebar for all 6 roles. Built pages (mock data): A1, A2, A5, A6, B1–B8. Every other page shows a "Coming soon" placeholder with its owner. **Not connected to the backend yet** — services run in mock mode. |
+| Frontend | App shell, design system (UI kit + 5 page templates at `/design-system`), login/register with validation, role-based routing and sidebar for all 6 roles. Built pages (mock data): A1, A2, A5, A6, B1–B8. Every other page shows a "Coming soon" placeholder with its owner. **Not connected to the backend yet** — services run in mock mode. |
 | Backend | Clean Architecture skeleton, CORS for the frontend, `GET /api/v1/health`. Modules not implemented yet. |
 | AI | All contract endpoints working with a deterministic mock provider + tests. Real model not chosen yet. |
 
@@ -154,4 +155,5 @@ Other rules:
 | `Project-Plan-and-Tasks.docx` | Phases and task IDs per member |
 | `Course_Materials_Guide_and_Catalogue_v1.1.docx`, `Computer_Science_Student_Guide_Modern_Academy.docx` | Courses, prerequisites and bylaws |
 | `ARCHITECTURE.md` | Code structure and how-to for developers |
+| `DESIGN_SYSTEM.md` | Frontend look, UI components, page templates and which template each page uses |
 | `GIT_WORKFLOW.md` | Git/GitHub step-by-step for the team |
