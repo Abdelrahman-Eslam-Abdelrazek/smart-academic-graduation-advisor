@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartAcademicAdvisor.Api/SmartAcademicAdvisor.Api.csproj" />
+    <Project Path="src/SmartAcademicAdvisor.Application/SmartAcademicAdvisor.Application.csproj" />
+    <Project Path="src/SmartAcademicAdvisor.Domain/SmartAcademicAdvisor.Domain.csproj" />
+    <Project Path="src/SmartAcademicAdvisor.Infrastructure/SmartAcademicAdvisor.Infrastructure.csproj" />
+    <Project Path="src/SmartAcademicAdvisor.RulesEngine/SmartAcademicAdvisor.RulesEngine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartAcademicAdvisor.UnitTests/SmartAcademicAdvisor.UnitTests.csproj" />
+  </Folder>
+</Solution>

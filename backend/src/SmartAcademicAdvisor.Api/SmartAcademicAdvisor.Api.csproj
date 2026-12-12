@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartAcademicAdvisor.Application\SmartAcademicAdvisor.Application.csproj" />
+    <ProjectReference Include="..\SmartAcademicAdvisor.Infrastructure\SmartAcademicAdvisor.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
