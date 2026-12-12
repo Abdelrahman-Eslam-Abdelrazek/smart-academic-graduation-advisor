@@ -1,6 +1,6 @@
 @SmartAcademicAdvisor.Api_HostAddress = http://localhost:5141
 
-GET {{SmartAcademicAdvisor.Api_HostAddress}}/weatherforecast/
+GET {{SmartAcademicAdvisor.Api_HostAddress}}/api/v1/health
 Accept: application/json
 
 ###

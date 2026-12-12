@@ -1,108 +1,157 @@
 # Smart Academic and Graduation Project Advisor
 
-An integrated web and AI platform built for the **Department of Computer Science — Modern Academy for Computer Science and Management Technology in Maadi** (2026–2027).
+Graduation project of the **Department of Computer Science — Modern Academy for Computer Science and Management Technology in Maadi** (2026–2027).
 
-The platform unifies three core subsystems into a single role-based web application:
+One role-based web platform that combines three subsystems:
 
-1. **Smart Academic Advisor (SAA):** Tracks academic records, computes CGPA and dynamic GPA categories (A–D), checks course eligibility, generates personalized study plans under department bylaws, and runs grade simulations.
-2. **Graduation Project Management & Recommendation (GPIR):** Manages the complete graduation project lifecycle—from team formation (3–6 members, ≥ 95 earned credit hours) and AI semantic similarity gating (80% threshold) to idea recommendation, multi-step approvals (Doctor → TA → Admin), time plans, documentation submission, and library archiving.
-3. **Academic Chatbot (Assistant):** A grounded, read-only hybrid RAG assistant that answers student and staff queries about courses, prerequisite graphs, archived projects, academic bylaws, and personal academic/project status.
+1. **Smart Academic Advisor (SAA)** — academic record, CGPA and categories (A–D), course eligibility, study plans under the department bylaws, grade simulation.
+2. **Graduation Project Management & Recommendation (GPIR)** — teams (3–6 members, ≥ 95 earned hours), AI similarity gate (80%), idea recommendation, approvals (Doctor → TA → Admin), time plans, documentation and archiving.
+3. **Academic Assistant (Chatbot)** — a grounded, read-only assistant that answers from the platform's own data (courses, prerequisites, previous projects, bylaws, the student's own status).
 
----
-
-## System Architecture & Tech Stack
-
-The system follows a **Modular Monolith (Clean Architecture)** design for the core backend, paired with a separate **Python AI microservice** and a **React SPA**.
-
-- **Frontend (`frontend/`):** React, TypeScript, Vite, React Router, TanStack Query, Axios, SignalR Client.
-- **Backend (`backend/`):** ASP.NET Core Web API (.NET LTS), Clean Architecture (`Domain`, `Application`, `Infrastructure`, `Api`, `RulesEngine`), EF Core (Code-First, 64 tables), ASP.NET Core Identity (JWT + Refresh Tokens), SignalR (`NotificationHub`, `ChatHub`, `AssistantHub`), Hangfire, Serilog.
-- **Database & Storage:** Microsoft SQL Server + local/volume file storage for project documentation and course syllabi.
-- **AI Service (`ai/`):** Python FastAPI, provider-neutral cloud LLM & embedding adapter (internal network only, secured via API key).
-- **Infrastructure:** Docker Compose & Nginx Reverse Proxy.
+> **New to the team or to Git?** Read these two files first:
+> - 📘 [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) — how we branch, commit, open PRs, merge and pull.
+> - 🏗️ [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the code is organised and how to add a page / endpoint.
 
 ---
 
-## Repository Structure
+## Tech stack
+
+| Part | Folder | Technology |
+|---|---|---|
+| Frontend | `frontend/` | React 19, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Axios, Zod |
+| Backend | `backend/` | ASP.NET Core Web API (.NET 10), Clean Architecture, EF Core + SQL Server, Identity (JWT + refresh), SignalR, Hangfire |
+| AI service | `ai/` | Python, FastAPI, provider-neutral cloud LLM & embeddings adapter |
+| Infra | — | Docker Compose & Nginx (later) |
+
+The browser talks **only** to the Web API. Only the Web API talks to the database, the AI service and the University APIs.
+
+---
+
+## Repository structure
 
 ```text
 smart-academic-graduation-advisor/
-├── backend/                          # ASP.NET Core Modular Monolith (.NET)
+├── frontend/                 React SPA
+│   └── src/
+│       ├── app/              App + router
+│       ├── config/           pages registry (all 59 pages), env
+│       ├── components/       shared layout & UI
+│       ├── features/         pages by area (auth, dashboard, courses, plans, …)
+│       ├── services/         API client + one service per backend module
+│       ├── lib/validation/   zod validation schemas
+│       └── types/            shared types
+├── backend/                  ASP.NET Core modular monolith
 │   ├── src/
-│   │   ├── SmartAcademicAdvisor.Domain/           # Entities, Enums, BaseEntity (Zero dependencies)
-│   │   ├── SmartAcademicAdvisor.RulesEngine/      # Pure C# deterministic bylaws & GPA engine
-│   │   ├── SmartAcademicAdvisor.Application/     # Services, DTOs, Validators, Interfaces
-│   │   ├── SmartAcademicAdvisor.Infrastructure/ # EF Core DbContext, Migrations, Hangfire, External Clients
-│   │   └── SmartAcademicAdvisor.Api/             # REST Controllers (/api/v1), SignalR Hubs, Middleware
-│   ├── tests/
-│   │   └── SmartAcademicAdvisor.UnitTests/       # xUnit test suites
+│   │   ├── SmartAcademicAdvisor.Domain/          entities, enums (no dependencies)
+│   │   ├── SmartAcademicAdvisor.RulesEngine/     deterministic bylaws & GPA engine
+│   │   ├── SmartAcademicAdvisor.Application/     services, DTOs, validators, interfaces
+│   │   ├── SmartAcademicAdvisor.Infrastructure/  EF Core, migrations, jobs, external clients
+│   │   └── SmartAcademicAdvisor.Api/             controllers (/api/v1), SignalR hubs, middleware
+│   ├── tests/SmartAcademicAdvisor.UnitTests/
 │   └── SmartAcademicAdvisor.slnx
-├── frontend/                         # React + TypeScript SPA
-├── ai/                               # Python FastAPI AI Microservice
-├── docs/                             # Approved SRS v1.1, ERD & Architecture, Catalogue, Task Plan
-├── .gitignore
-└── README.md
+├── ai/                       FastAPI AI service (app/, tests/)
+├── docs/                     SRS v1.1, design, pages guide, task plan, catalogue, guides
+└── .github/                  PR template + CI
 ```
 
 ---
 
-## Team & Module Ownership
+## Team & ownership
 
-| Member | Role | Core Responsibilities |
-| --- | --- | --- |
-| **Youssef Taha** | Backend 1 | Solution skeleton, Identity & JWT, Shared Platform (Notifications, Audit, Settings, Chat), Catalog & Content workflow, GPIR (Teams, Proposals, Approvals, Time Plans, Archiving), Imports & Dummy Data seeding. |
-| **Mina Adel** | Backend 2 | Deterministic Rules Engine (GPA, Categories, Eligibility, Study Plans, Simulation), SAA modules, University REST API adapter & sync jobs, Assistant Orchestrator, Tools & Knowledge Index. |
-| **Hossam Ayman** | Frontend 1 | App Shell & Auth flows, Student Academic Pages (`B1–B8`), Previous Projects (`C10`), Assistant UI (`I1–I2`), TA & Manager dashboards, Academic Admin consoles (`F5–F9`, `F15`). |
-| **Marwan Mohamed** | Frontend 2 | User Chat (`A7`), Student GPIR Pages (`C1–C9`), Doctor dashboards (`D1–D7`), Admin consoles (`F1–F4`, `F10–F14`), Library dashboards (`G1–G3`). |
-| **Abdelrahman Islam** | AI Engineer | FastAPI AI service (`/embed`, `/similarity`, `/recommend`, `/chat/understand`, `/chat/answer`, `/search`, `/course-content/draft`), model benchmarking, PII redaction, and 100-question evaluation suite. |
+| Member | Role | Main responsibilities |
+|---|---|---|
+| **Youssef Taha** | Backend 1 | Solution skeleton, Identity & JWT, platform (notifications, audit, settings, chat), catalog & content, GPIR (teams, proposals, approvals, time plans, archiving), imports & Dummy Data seeding |
+| **Mina Adel** | Backend 2 | Rules engine (GPA, categories, eligibility, study plans, simulation), SAA modules, University API adapter & sync jobs, assistant orchestrator, tools & knowledge index |
+| **Hossam Ayman** | Frontend 1 | App shell & auth, student academic pages (B1–B8), previous projects (C10), assistant UI (I1–I2), TA & Manager dashboards, admin consoles (F5–F9, F15) |
+| **Marwan Mohamed** | Frontend 2 | User chat (A7), student GPIR pages (C1–C9), doctor pages (D1–D7), admin consoles (F1–F4, F10–F14), library pages (G1–G3) |
+| **Abdelrahman Islam** | AI Engineer | FastAPI AI service, model benchmark, PII redaction, similarity tests, 100-question assistant evaluation |
 
-**Academic Supervision:** Dr. Ahmed Ibrahim (Supervisor) & Eng. Amina (Teaching Assistant).
+**Supervision:** Dr. Ahmed Ibrahim (Supervisor) & Eng. Amina (Teaching Assistant).
+
+Page codes (A1, B3, C6, …) come from `docs/Pages-and-Sections-Guide.docx` and are used in tasks, branch names and commits.
 
 ---
 
-## Development Workflow & Rules
+## Current status
 
-- **Contract-First:** The OpenAPI specification (`/api/v1`) and the AI JSON contract are the official agreements between teams. Frontend generates its TypeScript client directly from OpenAPI.
-- **Mock-First:** Frontend and Backend develop in parallel against OpenAPI mocks and the AI mock service from Phase 0.
-- **Branching Strategy:** Never push directly to `main`. Create a feature branch per task using its Task ID.
+| Part | Status |
+|---|---|
+| Frontend | App shell, login/register with validation, role-based routing and sidebar for all 6 roles. Built pages (mock data): A1, A2, A5, A6, B1–B8. Every other page shows a "Coming soon" placeholder with its owner. **Not connected to the backend yet** — services run in mock mode. |
+| Backend | Clean Architecture skeleton, CORS for the frontend, `GET /api/v1/health`. Modules not implemented yet. |
+| AI | All contract endpoints working with a deterministic mock provider + tests. Real model not chosen yet. |
 
-```bash
-git checkout -b feature/<TASK-ID>-<short-description>
+---
 
-# Example:
-git checkout -b feature/YB-05-core-middleware
+## Getting started
+
+Prerequisites: **Git**, **Node.js 20+**, **.NET 10 SDK**, **Python 3.11+**, SQL Server (LocalDB or Docker).
+
+### Frontend
+
+```powershell
+cd frontend
+npm install
+copy .env.example .env.local
+npm run dev
 ```
 
-- **Code Reviews:** Every Pull Request requires at least one peer review (Backend 1 ↔ Backend 2, Frontend 1 ↔ Frontend 2).
-- **Security & Secrets:** Never commit connection strings, JWT keys, University API credentials, or Cloud AI keys. Use `appsettings.Development.json` (git-ignored) or environment variables.
-- **Deterministic Bylaws:** All academic rules (credit limits, grading scale, retake caps, 95-hour team eligibility) are enforced strictly in `SmartAcademicAdvisor.RulesEngine` and read from database configuration—never hardcoded or overridden by AI.
+Open http://localhost:5173. In mock mode, log in with any 8-digit code (Student) or `doctor`, `ta`, `admin`, `library`, `manager` and any password.
+Before a PR: `npm run build` and `npm run lint` must pass.
 
----
+### Backend
 
-## Getting Started (Backend)
-
-### Prerequisites
-
-- .NET SDK (LTS)
-- SQL Server (LocalDB or Docker)
-- Python 3.11+ & Node.js 20+ (for AI and Frontend services)
-
-### Build & Run Backend
-
-```bash
+```powershell
 cd backend
+copy src\SmartAcademicAdvisor.Api\appsettings.Development.example.json src\SmartAcademicAdvisor.Api\appsettings.Development.json
 dotnet restore
 dotnet build
 dotnet run --project src/SmartAcademicAdvisor.Api
 ```
 
+API on http://localhost:5141 — health check at `/api/v1/health`, OpenAPI at `/openapi/v1.json`.
+
+### AI service
+
+```powershell
+cd ai
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
+
+Docs at http://localhost:8000/docs. Tests: `pytest`.
+
 ---
 
-## Documentation
+## How we work (summary)
 
-All approved project baselines are located in the `docs/` directory:
+Full guide: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
 
-- `Smart_Academic_and_Graduation_Project_Advisor_SRS_v1.1.docx`
-- `Design-Phase-Database-and-Architecture.docx`
-- `Course_Materials_Guide_and_Catalogue_v1.1.docx`
-- `Pages-and-Sections-Guide.docx`
-- `Project-Plan-and-Tasks.docx`
+1. **Never push to `main`.** `git checkout main` → `git pull` → `git checkout -b feature/<code>-<short-name>`.
+2. Small commits: `type(code): message` — e.g. `feat(C1): add team members table`.
+3. `git push -u origin <branch>` → open a **Pull Request** to `main` and fill in the template.
+4. One review is required: Backend 1 ↔ Backend 2, Frontend 1 ↔ Frontend 2, AI ↔ Backend. CI must be green.
+5. **Squash and merge**, delete the branch, and everyone runs `git checkout main` + `git pull`.
+
+Other rules:
+
+- **Contract-first:** OpenAPI (`/api/v1`) is the agreement between backend and frontend; `ai/app/schemas/contract.py` between backend and AI.
+- **Mock-first:** the frontend works on mock data until each endpoint is ready (`VITE_USE_MOCKS`).
+- **Deterministic bylaws:** all academic rules live in the RulesEngine and come from database configuration — never hard-coded, never decided by AI.
+- **No secrets in Git:** use `.env` / `appsettings.Development.json` (git-ignored) and the `.example` files.
+
+---
+
+## Documentation (`docs/`)
+
+| File | What it is |
+|---|---|
+| `Smart_Academic_and_Graduation_Project_Advisor_SRS_v1.1.docx` | Approved requirements (FR/NFR codes) |
+| `Design-Phase-Database-and-Architecture.docx` | Architecture, 64-table ERD, API modules, AI contract |
+| `Pages-and-Sections-Guide.docx` | Every page (A1–I2), its sections, route and API |
+| `Project-Plan-and-Tasks.docx` | Phases and task IDs per member |
+| `Course_Materials_Guide_and_Catalogue_v1.1.docx`, `Computer_Science_Student_Guide_Modern_Academy.docx` | Courses, prerequisites and bylaws |
+| `ARCHITECTURE.md` | Code structure and how-to for developers |
+| `GIT_WORKFLOW.md` | Git/GitHub step-by-step for the team |
